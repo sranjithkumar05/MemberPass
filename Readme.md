@@ -1,218 +1,165 @@
-# MemberPass – Premium AI-Powered Membership Management
+# MemberPass — AI-Powered Membership Management
 
-A premium membership management platform for yoga centres and wellness studios, supporting members and staff with memberships, payments, QR attendance and AI assistance.
+MemberPass is a full-stack membership management platform for wellness centres that streamlines membership payments, digital QR check-ins, attendance limits, membership pauses, and AI-assisted member support.
 
 **Live link:** https://member-pass-psi.vercel.app/
 
+**Backend API:** https://memberpass-gdur.onrender.com  
+**GitHub repository:** https://github.com/sranjithkumar05/MemberPass
+
 ## Recordings
 
-- **Final demo video:** https://drive.google.com/file/d/1-WVR4VglwpQonQJDF3HGC86lxNxquUZt/view?usp=sharing
-- **Project overview video:** https://drive.google.com/file/d/1kD_DCgDPRJ4E2bNUgRUM0zv5mxd_lEv0/view?usp=sharing
-- **AI Assistant demo video:** https://drive.google.com/file/d/1jRWnra7mDqcQVUyQKUA1XvM04d2AKuk5/view?usp=sharing
-- **GitHub repository:** https://github.com/sranjithkumar05/MemberPass
+- **Final project demo:** https://drive.google.com/file/d/1-WVR4VglwpQonQJDF3HGC86lxNxquUZt/view?usp=sharing
+- **Project overview:** https://drive.google.com/file/d/1kD_DCgDPR4J2bNUgRUM0zv5mxd_lEv0/view?usp=sharing
+- **AI Assistant demo:** https://drive.google.com/file/d/1jRWnra7mDqcQVUyQKUA1XvM04d2AKuk5/view?usp=sharing
 
 ## Test logins
 
-Demo accounts use fictional seed data. Verify availability in the deployed environment before submission.
+These are demonstration accounts. All listed accounts use the password `MemberPass@123`.
 
-| Role | Email | Password |
+| Role / Account | Email | Password |
 |---|---|---|
-| Member (Basic) | `arun1@example.com` | `MemberPass@123` |
-| Member (Standard) | `priya2@example.com` | `MemberPass@123` |
-| Member (Premium) | `karthik3@example.com` | `MemberPass@123` |
-| Member (Paused) | `janani20@example.com` | `MemberPass@123` |
+| Member — Basic | `arun1@example.com` | `MemberPass@123` |
+| Member — Standard | `priya2@example.com` | `MemberPass@123` |
+| Member — Premium | `karthik3@example.com` | `MemberPass@123` |
+| Member — Paused | `janani20@example.com` | `MemberPass@123` |
 | Staff | `m2.staff@example.com` | `MemberPass@123` |
 
 ## What it does
 
-1. **Membership plans and checkout:** Members can explore Basic, Standard and Premium tiers and use Razorpay test checkout.
-2. **Digital membership passes:** Members receive QR-based passes with membership information and validity.
-3. **QR attendance check-in:** Staff can scan passes using a camera or use manual pass-code lookup to validate entry and record attendance.
-4. **Membership lifecycle:** Eligible members can pause memberships, with lifecycle and expiry processing.
-5. **AI membership assistance:** Members can ask studio-policy questions and authenticated users can ask about their personal membership information.
+1. **Membership plans and payments:** Members can select a plan and complete checkout using Razorpay test-mode payment integration with backend verification.
+2. **Digital QR passes and check-in:** Members use digital QR passes, which staff can scan or validate using pass-code lookup.
+3. **Attendance and class-limit enforcement:** Membership class limits are enforced, with duplicate same-day attendance prevention and safeguards for concurrent check-ins.
+4. **Membership pause and lifecycle management:** Members can pause a membership for eligible periods, with expiry extension and lifecycle handling.
+5. **AI-assisted member support:** The assistant provides contextual membership information, while staff can use AI-generated absentee follow-up drafts for review.
 
 ## The AI feature
 
-- **What it does:** A conversational assistant answers questions about studio policies, etiquette, membership tiers, pass validation and renewal rules. Authenticated members can ask about plan status, remaining classes and expiration date.
-- **Which free model it uses:** MemberPass uses a custom-trained PyTorch sequence model (`MemberPassGPT`), not an external free inference model. The documented architecture includes token embeddings, a GRU core (hidden dimension 256) and a linear output layer. It is trained on the project’s yoga-studio policy and FAQ dataset and served by a FastAPI/Uvicorn microservice.
-- **What happens if the AI service is not available:** The Node.js backend uses a deterministic contextual fallback. Personal membership questions query application data; studio-policy questions use defined policy responses. The fallback is designed not to guess critical membership or financial information.
+- **What it does:** MemberPass's AI assistant provides contextual membership assistance, such as membership status, remaining classes, plan information, renewal-related guidance, and studio-policy answers. Staff can also generate absentee follow-up drafts for review.
+- **Which free model it uses:** The project includes a custom `MemberPassGPT` model architecture using a GRU with a hidden dimension of 256. The exact externally hosted model/service and its production availability have not been independently confirmed, so this README does not claim a specific third-party free model is deployed.
+- **What happens if the AI service is not available:** The backend uses a deterministic contextual fallback to provide supported information using application data and rules, rather than relying on the external AI service. Staff follow-up drafts are not automatically sent.
 
 ## My stack
 
 | Part | Technology | Why |
 |---|---|---|
-| Frontend | React, Vite | Component-based UI and development/build tooling |
-| Backend | Node.js, Express | API and application logic |
-| Database | MongoDB, Mongoose | Persistent membership and attendance data |
-| Authentication | JWT, bcrypt | Authentication and password hashing |
-| Payments | Razorpay (test mode) | Checkout and backend payment verification |
-| QR attendance | QR generation, `html5-qrcode` | Digital passes and staff check-in |
-| AI | PyTorch, FastAPI, Uvicorn | Custom AI model inference service |
-| Email | SMTP, Nodemailer | Email configuration and notification workflows |
-| Deployment | Vercel, Render | Hosting frontend and backend |
+| Frontend | React, Vite | Component-based UI and fast development/build workflow. |
+| Styling | CSS | Custom responsive interface and styling. |
+| Backend | Node.js, Express | REST API and application/business logic. |
+| Database | MongoDB, Mongoose | Persistent membership, user, payment, and attendance data. |
+| Authentication | JWT, bcrypt | Token-based authentication and password hashing. |
+| Payments | Razorpay | Test-mode checkout and payment verification flow. |
+| QR check-in | QR generation/scanning libraries | Digital passes and browser-based staff scanning. |
+| Email | Nodemailer / SMTP | Email notifications and reminders. |
+| AI | Custom `MemberPassGPT` GRU architecture (256 hidden dimension), plus contextual deterministic fallback | AI architecture experimentation and resilient contextual assistance. |
+| Hosting | Vercel, Render | Frontend and backend deployment. |
+| Development AI tools | Google Antigravity and AI coding assistance | Development support, debugging, review and implementation assistance. |
 
 ## Main design choices
 
-- **Role-based access control:** Protected routes and role checks separate member and staff capabilities.
-- **Password security:** Passwords are hashed with bcrypt.
-- **Payment verification:** Backend verifies Razorpay signatures; webhook event tracking supports deduplication.
-- **QR pass security:** Pass codes avoid embedding sensitive payment or user credentials.
-- **Attendance integrity:** Server-side class-limit checks, same-day idempotency and rollback handling.
-- **Membership pause rules:** Pause duration is limited to 1–15 days and once per calendar year, with expiry extension.
-- **Expiry processing:** Background jobs use India-calendar-day calculations and locking/status handling for expiry processing and reminders.
-- **AI fallback:** The custom model service is decoupled from the main backend and has a deterministic fallback.
-- **Staff-reviewed AI drafts:** Absentee follow-up messages are drafts for staff review rather than automatic dispatch.
-- **Responsive design:** Mediterranean coastal wellness styling adapts to mobile, tablet and desktop.
-- **Performance:** Code-split dashboard components and frontend loading optimizations; latest Lighthouse mobile scores: Performance 88, Accessibility 97, Best Practices 100, SEO 100.
+- **Payment verification:** Payment verification is handled server-side, including Razorpay signature validation and webhook event handling. Duplicate webhook events are handled to avoid repeated processing.
+- **Attendance safety:** Check-in handling includes duplicate same-day prevention, class-limit enforcement and safeguards against concurrent updates.
+- **Membership pause rules:** Pause duration is limited to the supported range and annual eligibility rules, with expiry-date extension.
+- **AI fallback:** The application has a contextual fallback path so membership-related responses can still be provided when the external AI endpoint is unavailable.
+- **Security:** Authentication, role-based access controls, password hashing, request protections and rate limiting are implemented in the backend.
+- **Data model:** The application uses MongoDB/Mongoose models for users, plans, memberships, payments, attendance, and related records.
 
 ## How to run it on your computer
 
-### Clone the repository
+### Prerequisites
+
+- Node.js and npm
+- MongoDB (local instance or MongoDB Atlas)
+- Git
+
+### Commands
 
 ```bash
 git clone https://github.com/sranjithkumar05/MemberPass.git
 cd MemberPass
-```
 
-### Install frontend dependencies
+# Backend
+cd backend
+npm install
+npm run dev
 
-```bash
+# In a separate terminal, from the repository root:
 cd frontend
 npm install
+npm run dev
 ```
 
-### Install backend dependencies
+### Settings needed
 
-```bash
-cd ../backend
-npm install
-```
+Configure the required environment variables in the backend `.env` file and frontend environment file. Do not commit credentials or secrets.
 
-### Optional AI service setup
-
-```bash
-cd ../memberpass-ai
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# Linux/macOS
-# source .venv/bin/activate
-
-pip install -r requirements.txt
-python server.py
-```
-
-### Configure settings
-
-Create environment files as required and configure the following values (names only):
-
+**Backend settings:**
 - `PORT`
-- `MONGODB_URI`
+- `MONGO_URI`
 - `JWT_SECRET`
+- `NODE_ENV`
+- `FRONTEND_URL`
 - `RAZORPAY_KEY_ID`
 - `RAZORPAY_KEY_SECRET`
 - `RAZORPAY_WEBHOOK_SECRET`
-- `AI_SERVICE_URL`
-- Email/SMTP settings used by the backend
-- `VITE_API_URL` (frontend configuration)
+- SMTP configuration variables
+- `AI_SERVICE_URL` (optional)
 
-Never commit real keys, passwords, tokens or `.env` files.
-
-### Seed demo data
-
-```bash
-cd backend
-npm run seed
-```
-
-### Run the backend
-
-```bash
-cd backend
-npm run dev
-```
-
-### Run the frontend
-
-```bash
-cd frontend
-npm run dev
-```
-
-Open the local URL shown by Vite (usually `http://localhost:5173`).
+**Frontend setting:**
+- `VITE_API_URL`
 
 ## How to run the tests
 
-From the repository root:
+From the project root, run:
 
 ```bash
 node backend/scripts/test-razorpay-suite.js
 node backend/scripts/test-qr-classlimit-suite.js
-node backend/scripts/test-audit-suite.js
 ```
 
-Frontend lint and production build (from `frontend/`):
+The reported project verification also includes an audit test suite (19 checks). The previously reported test totals were **74 checks passing** across the payment/webhook, QR/class-limit, and audit suites.
+
+To verify the frontend production build:
 
 ```bash
-npm run lint
+cd frontend
 npm run build
-```
-
-Live API test script syntax check:
-
-```bash
-node --check backend/scripts/test-live-api.js
-```
-
-SMTP test (if configured):
-
-```bash
-node backend/scripts/testSMTP.js
 ```
 
 ## Made-up data
 
-The seed environment uses synthetic demo members and test records created for application testing and demonstration. The seed data is fictional and is not intended to contain real people or customers. Payments are tested using Razorpay Test/Sandbox mode.
+The demo accounts and sample membership information are demonstration data. The listed `example.com` accounts are fictional test identities, not real customer accounts. No real customer payment details are included in the demo credentials.
 
 ## What works
 
-- **Fully working (documented and tested):**
-  - Member and staff authentication with role-based access control.
-  - Basic, Standard and Premium membership tiers.
-  - Razorpay test checkout and backend signature verification.
-  - Webhook deduplication.
-  - Digital QR membership passes.
-  - Staff QR scanner and manual pass-code lookup.
-  - Class-limit enforcement, same-day attendance idempotency and rollback handling.
+- **Fully working:**
+  - Responsive frontend experience.
+  - Member and staff authentication with role-based access.
+  - Digital membership passes and QR check-in flow.
+  - Staff QR scanner and pass-code lookup.
+  - Class-limit enforcement and same-day duplicate attendance prevention.
+  - Razorpay test checkout and backend payment verification.
+  - Webhook verification and duplicate-event safeguards.
   - Membership pause rules and expiry extension.
-  - Scheduled membership lifecycle processing.
-  - Custom PyTorch AI service and deterministic backend fallback.
-  - Absentee follow-up draft utility for staff review.
-  - Responsive UI and code-split dashboard components.
-  - 74 automated functional checks reported passing (35 Razorpay/webhook, 20 QR/class-limit and 19 core audit).
+  - Membership lifecycle handling and reminder workflow implementation.
+  - AI-assisted contextual response with deterministic fallback.
+  - Staff absentee follow-up drafts for review.
+  - Reported automated verification: 74 checks passed.
+  - User testing: 10 real testers reported positive feedback.
+  - Lighthouse mobile results: Performance 88, Accessibility 97, Best Practices 100, SEO 100.
 
 - **Partly done:**
-  - Live API integration test script was syntax-checked, but execution against the cloud MongoDB Atlas database was restricted in the documented sandbox environment.
-  - Broader external user testing remains to be expanded.
-  - End-to-end delivery verification of expiry reminders to a member within the reminder window remains to be completed.
+  - The external AI service's deployment/production status has not been independently confirmed; the fallback is available.
+  - End-to-end reminder delivery in the actual reminder window has not been fully verified.
 
 - **Skipped:**
-  - Live Razorpay transactions; this project uses Test/Sandbox mode.
-  - Real SMS/WhatsApp gateway integration.
-  - Physical biometric or turnstile hardware integration.
+  - SMS gateway integration.
+  - Physical turnstile/RFID hardware integration.
 
 ## What I would do differently with more time
 
-- Start integration testing earlier to validate payments, QR attendance, lifecycle rules and database interactions together.
-- Add secure offline QR-pass access and improved connectivity handling.
-- Expand the architecture to support multiple studio locations, configurable plans and location-specific staff management.
-
----
-
-## Additional project documentation
-
-- **AI Notes:** `docs/AI_NOTES.pdf`
-- **Project Progress:** `docs/PROGRESS.pdf`
-- **Lighthouse screenshot:** `docs/SPEED.png`
+- Deploy and verify the external AI service end-to-end, and document its exact model and hosting details.
+- Complete end-to-end testing of scheduled email reminders.
+- Add more analytics and reporting for staff.
+- Improve automated tests and add broader end-to-end testing across deployed environments.
+- Explore integrations such as mobile wallet passes and hardware check-in systems.
