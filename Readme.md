@@ -88,6 +88,26 @@ cd frontend
 npm install
 npm run dev
 ```
+env
+
+PORT=5000
+MONGO_URI=mongodb+srv://santhisidhu2303_db_user:1234@cluster0.brnu1qg.mongodb.net/
+JWT_SECRET=replace_with_a_long_random_secret
+NODE_ENV=development
+
+RAZORPAY_KEY_ID=rzp_test_TzHrcNgrnxRfSr
+RAZORPAY_KEY_SECRET=0b21dzvqnAp76UqOXxbWwsai
+FRONTEND_URL=https://member-pass-psi.vercel.app/
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=sranjithkumar1416@gmail.com
+SMTP_PASS=ktdk rohq juoi apho
+EMAIL_FROM=MemberPass Test <sranjithkumar1416@gmail.com>
+REMINDER_TEST_EMAIL=sranjithkumar1416@gmail.com
+
+RAZORPAY_WEBHOOK_SECRET=MemberPass_Webhook_Test_2026_Secure_9xK7pL2mQ8vR
 
 ### Settings needed
 
